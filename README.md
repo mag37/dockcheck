@@ -255,6 +255,10 @@ The actual snooze duration will be 60 seconds less than `SNOOZE_SECONDS` to acco
 - [Slack](https://api.slack.com/tutorials/tracks/posting-messages-with-curl) - Slack curl api
 - SMTP Email with [mSMTP](https://wiki.debian.org/msmtp) (or deprecated alternative [sSMTP](https://wiki.debian.org/sSMTP))
 - [Telegram](https://telegram.org/) - Telegram chat API.
+- [WxPusher](https://wxpusher.zjiecode.com/?utm_source=dockcheck&utm_medium=integration&utm_campaign=native-integration&utm_content=readme-home) - plain text notifications to one recipient per channel.
+  - Add `wxpusher` to `NOTIFY_CHANNELS` and set `WXPUSHER_SPT` to your [Simple Push Token](https://wxpusher.zjiecode.com/docs/spt.html?utm_source=dockcheck&utm_medium=integration&utm_campaign=native-integration&utm_content=readme-spt) in your private `dockcheck.config`. Keep it secret. Anyone with this token can send you messages.
+  - The notification text can include host and container names. Use a test setup with non-sensitive names and only this channel enabled. Run `./dockcheck.sh -N` to simulate updates and check for a real notification on your device.
+  - For regular checks, `./dockcheck.sh -i -n` checks for available updates and sends notifications without updating containers.
 - [XMPP](https://xmpp.org/getting-started/) - XMPP chat notifications.
 
 Further additions are welcome - suggestions or PRs!
